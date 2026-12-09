@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Trailforks Region Reports</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 280px; margin: 2rem auto; padding: 0 1rem; }
+    header { overflow: hidden; float: left; line-height: 0;}
+    header img { height: 2.5rem; width: auto; display: block; }
+    header h1 { margin: 5 0px; font-size: 1.5rem; line-height: 2rem; font-family: Helvetica, "Helvetica Neue", Arial, sans-serif;}
+    #search-input { width: 60%; padding: .5rem; font-size: 1rem; }
+    button { padding: .5rem 1rem; font-size: 1rem; cursor: pointer; }
+    #results button { display: block; margin: .25rem 0; text-align: left; }
+    #results button.active { font-weight: 700; }
+    #status { color: #666; font-size: .9rem; }
+    #status:empty { display: none; }
+    #statuses { display: flex; gap: .35rem; margin-top: .75rem; }
+    #statuses button { padding: .15rem; line-height: 0; background: transparent; border: 2px solid transparent; }
+    #statuses button[aria-pressed="false"] { opacity: .3; }
+    #statuses img { width: 28px; height: 28px; }
+    #widget-container { margin-top: 1.5rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="https://www.trailforks.com/" target="_blank" rel="noopener">
+      <img src="icons/Trailforks_Icon.svg" alt="Trailforks">
+    </a>
+    <h1>Region Reports 🚀</h1>
+  </header>
+
+  <input id="search-input" placeholder="Enter region name, e.g. Colli Euganei">
+  <button id="search-btn" type="button">Search</button>
+
+  <p id="status"></p>
+  <div id="statuses" title="Status Filter">
+    <button type="button" data-status="1" aria-pressed="true" title="Clear on/off">
+      <img src="icons/trail_status_green.svg" alt="Clear" width="28" height="28">
+    </button>
+    <button type="button" data-status="2" aria-pressed="true" title="Minor issue on/off">
+      <img src="icons/trail_status_issue.svg" alt="Minor issue" width="28" height="28">
+    </button>
+    <button type="button" data-status="3" aria-pressed="true" title="Significant issue on/off">
+      <img src="icons/trail_status_issue2.svg" alt="Significant issue" width="28" height="28">
+    </button>
+    <button type="button" data-status="4" aria-pressed="true" title="Closed on/off">
+      <img src="icons/trail_status_red.svg" alt="Closed" width="28" height="28">
+    </button>
+  </div>
+  <div id="results"></div>
+  <div id="widget-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
