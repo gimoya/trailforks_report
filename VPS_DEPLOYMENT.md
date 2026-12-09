@@ -2,14 +2,23 @@
 
 This app is served from `/opt/tf_reports` by the systemd service `tf-reports`. Make changes in the GitHub repository, push them, then fast-forward the VPS checkout and restart the service. Treat the repository as the source of truth; avoid editing application files directly on the VPS.
 
-## 1. Make and push the change
+## 1. Sync your local clone before editing
 
-On your development machine, make the change, then review and commit it:
+On your development machine, make sure you are on the intended branch and check for local changes before pulling:
 
 ```bash
-git status --short
+git status --short --branch
+git pull --ff-only
+```
+
+If you have uncommitted changes, review and commit or stash them before pulling. If the branch has no upstream, pull explicitly from the correct remote and branch, for example `git pull --ff-only origin <branch>`.
+
+## 2. Make, test, commit, and push the change
+
+Edit and test the files locally, then review and commit the change:
+
+```bash
 git diff
-# Edit and test the files
 git add <files>
 git commit -m "Describe the change"
 git push
@@ -17,7 +26,7 @@ git push
 
 Push to the branch that the VPS checkout tracks. If you are unsure which branch that is, check the VPS first using the commands in the next section.
 
-## 2. Update the VPS checkout
+## 3. Update the VPS checkout
 
 Connect to the VPS over SSH and inspect the checkout before pulling:
 
@@ -38,7 +47,7 @@ git pull --ff-only
 
 If this reports that the branch has no upstream, use the correct remote and branch explicitly, for example `git pull --ff-only origin <branch>`.
 
-## 3. Check and restart the app
+## 4. Check and restart the app
 
 Check the JavaScript syntax, then restart the app so Node loads the updated files:
 
@@ -50,7 +59,7 @@ sudo systemctl status tf-reports --no-pager -l
 
 If the syntax check fails, do not restart; fix the error in the repository, push the correction, and pull again.
 
-## 4. Verify the deployment
+## 5. Verify the deployment
 
 Test the app directly on the VPS, then through the public domain:
 
@@ -73,10 +82,11 @@ sudo journalctl -u tf-reports -n 50 --no-pager
 
 ## Routine deployment checklist
 
-1. Edit and test locally.
-2. Commit and push to the VPS-tracked branch.
-3. SSH to the VPS and confirm `/opt/tf_reports` has no unexpected local changes.
-4. Run `git pull --ff-only`.
-5. Run `node --check /opt/tf_reports/server.js`.
-6. Restart `tf-reports`.
-7. Verify the localhost and public URLs.
+1. In your local clone, check the branch and working tree, then pull with `git pull --ff-only`.
+2. Edit and test locally.
+3. Commit and push to the VPS-tracked branch.
+4. SSH to the VPS and confirm `/opt/tf_reports` has no unexpected local changes.
+5. Run `git pull --ff-only` on the VPS.
+6. Run `node --check /opt/tf_reports/server.js`.
+7. Restart `tf-reports`.
+8. Verify the localhost and public URLs.
