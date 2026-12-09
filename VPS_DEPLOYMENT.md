@@ -2,15 +2,15 @@
 
 This app is served from `/opt/tf_reports` by the systemd service `tf-reports`. Make changes in the GitHub repository, push them, then update the VPS checkout and restart the service. Treat the repository as the source of truth; avoid editing application files directly on the VPS.
 
-## Quick deploy (from your local computer)
+## Quick deploy (from Windows Command Prompt)
 
-Log in and deploy with one SSH command:
+Log in and deploy with one SSH command. Use double quotes around the remote command in Windows Command Prompt:
 
-```bash
-ssh root@202.61.241.71 'cd /opt/tf_reports && git pull --ff-only && node --check server.js && systemctl restart tf-reports && systemctl status tf-reports --no-pager -l'
+```cmd
+ssh root@202.61.241.71 "cd /opt/tf_reports && git pull --ff-only && node --check server.js && systemctl restart tf-reports && systemctl status tf-reports --no-pager -l"
 ```
 
-Each step runs only if the previous step succeeds. You can also log in first with `ssh root@v2202610432350534119`, then run the deployment commands below separately.
+Each step runs only if the previous step succeeds. You can also log in first with `ssh root@202.61.241.71`, then run the deployment commands below separately.
 
 ## 1. Sync your local clone before editing
 
@@ -41,7 +41,7 @@ Push to the branch that the VPS checkout tracks.
 Log in:
 
 ```bash
-ssh root@v2202610432350534119
+ssh root@202.61.241.71
 ```
 
 After the change has been pushed, run this command in the SSH session to pull it, check the server syntax, restart the service, and show its status:
@@ -63,5 +63,5 @@ journalctl -u tf-reports -n 50 --no-pager
 1. In your local clone, check the branch and working tree, then pull with `git pull --ff-only`.
 2. Edit and test locally.
 3. Commit and push to the VPS-tracked branch.
-4. Log in with `ssh root@v2202610432350534119`.
+4. Log in with `ssh root@202.61.241.71`.
 5. Run the combined VPS deployment command above.
