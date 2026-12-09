@@ -2,6 +2,16 @@
 
 This app is served from `/opt/tf_reports` by the systemd service `tf-reports`. Make changes in the GitHub repository, push them, then update the VPS checkout and restart the service. Treat the repository as the source of truth; avoid editing application files directly on the VPS.
 
+## Quick deploy (from your local computer)
+
+Log in and deploy with one SSH command:
+
+```bash
+ssh root@v2202610432350534119 'cd /opt/tf_reports && git pull --ff-only && node --check server.js && systemctl restart tf-reports && systemctl status tf-reports --no-pager -l'
+```
+
+Each step runs only if the previous step succeeds. You can also log in first with `ssh root@v2202610432350534119`, then run the deployment commands below separately.
+
 ## 1. Sync your local clone before editing
 
 On your development machine, make sure you are on the intended branch and check for local changes before pulling:
@@ -34,13 +44,13 @@ Log in:
 ssh root@v2202610432350534119
 ```
 
-After the change has been pushed, run this single command in the SSH session to pull it, check the server syntax, restart the service, and show its status:
+After the change has been pushed, run this command in the SSH session to pull it, check the server syntax, restart the service, and show its status:
 
 ```bash
 cd /opt/tf_reports && git pull --ff-only && node --check server.js && systemctl restart tf-reports && systemctl status tf-reports --no-pager -l
 ```
 
-Each step runs only if the previous step succeeds. If the command stops, inspect the reported error before trying again. In particular, if `git pull` refuses because there are local modifications, inspect them first rather than discarding them.
+If the command stops, inspect the reported error before trying again. In particular, if `git pull` refuses because there are local modifications, inspect them first rather than discarding them.
 
 To inspect recent service logs if needed:
 
