@@ -7,7 +7,7 @@ This app is served from `/opt/tf_reports` by the systemd service `tf-reports`. M
 Log in and deploy with one SSH command:
 
 ```bash
-ssh root@v2202610432350534119 'cd /opt/tf_reports && git pull --ff-only && node --check server.js && systemctl restart tf-reports && systemctl status tf-reports --no-pager -l'
+ssh root@202.61.241.71 'cd /opt/tf_reports && git pull --ff-only && node --check server.js && systemctl restart tf-reports && systemctl status tf-reports --no-pager -l'
 ```
 
 Each step runs only if the previous step succeeds. You can also log in first with `ssh root@v2202610432350534119`, then run the deployment commands below separately.
