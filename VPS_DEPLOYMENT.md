@@ -28,7 +28,13 @@ Push to the branch that the VPS checkout tracks. If you are unsure which branch 
 
 ## 3. Update the VPS checkout
 
-Connect to the VPS over SSH and inspect the checkout before pulling:
+Connect to the VPS over SSH:
+
+```bash
+ssh root@v2202610432350534119
+```
+
+Then inspect the checkout before pulling:
 
 ```bash
 cd /opt/tf_reports
@@ -53,31 +59,19 @@ Check the JavaScript syntax, then restart the app so Node loads the updated file
 
 ```bash
 node --check /opt/tf_reports/server.js
-sudo systemctl restart tf-reports
-sudo systemctl status tf-reports --no-pager -l
+systemctl restart tf-reports
+systemctl status tf-reports --no-pager -l
 ```
 
 If the syntax check fails, do not restart; fix the error in the repository, push the correction, and pull again.
 
 ## 5. Verify the deployment
 
-Test the app directly on the VPS, then through the public domain:
+Check the service status and recent logs:
 
 ```bash
-curl -i http://127.0.0.1:8765/
-curl -i http://127.0.0.1:8765/icons/Trailforks_Icon.svg
-curl -i https://tfreport.tiroltrailhead.com/icons/Trailforks_Icon.svg
-```
-
-The image requests should return `200 OK` and the SVG should have `Content-Type: image/svg+xml`.
-
-- If the localhost image request returns `404`, check that `/icons/Trailforks_Icon.svg` is included in the `STATIC` object in `server.js` and that `icons/Trailforks_Icon.svg` exists in `/opt/tf_reports` with the same capitalization. Confirm the VPS pulled the commit containing the fix, then restart `tf-reports`.
-- If localhost returns `200` but the public URL does not, check the nginx virtual host and proxy configuration for `tfreport.tiroltrailhead.com`.
-
-For app logs after a restart:
-
-```bash
-sudo journalctl -u tf-reports -n 50 --no-pager
+systemctl status tf-reports --no-pager -l
+journalctl -u tf-reports -n 50 --no-pager
 ```
 
 ## Routine deployment checklist
@@ -85,8 +79,8 @@ sudo journalctl -u tf-reports -n 50 --no-pager
 1. In your local clone, check the branch and working tree, then pull with `git pull --ff-only`.
 2. Edit and test locally.
 3. Commit and push to the VPS-tracked branch.
-4. SSH to the VPS and confirm `/opt/tf_reports` has no unexpected local changes.
-5. Run `git pull --ff-only` on the VPS.
-6. Run `node --check /opt/tf_reports/server.js`.
-7. Restart `tf-reports`.
-8. Verify the localhost and public URLs.
+4. Connect with `ssh root@v2202610432350534119`.
+5. Confirm `/opt/tf_reports` has no unexpected local changes.
+6. Run `git pull --ff-only` on the VPS.
+7. Run `node --check /opt/tf_reports/server.js`.
+8. Restart `tf-reports` and check its status/logs.
