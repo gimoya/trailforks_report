@@ -19,6 +19,7 @@ const STATIC = {
   '/icons/trail_status_issue.svg': { file: 'icons/trail_status_issue.svg', type: 'image/svg+xml' },
   '/icons/trail_status_issue2.svg': { file: 'icons/trail_status_issue2.svg', type: 'image/svg+xml' },
   '/icons/trail_status_red.svg': { file: 'icons/trail_status_red.svg', type: 'image/svg+xml' },
+  '/icons/Trailforks_Icon.svg': { file: 'icons/Trailforks_Icon.svg', type: 'image/svg+xml' },
   '/demo_gif/mobile.gif': { file: 'demo_gif/mobile.gif', type: 'image/gif' },
 };
 
