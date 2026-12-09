@@ -1,6 +1,6 @@
 # Deploying changes to the VPS
 
-This app is served from `/opt/tf_reports` by the systemd service `tf-reports`. Make changes in the GitHub repository, push them, then fast-forward the VPS checkout and restart the service. Treat the repository as the source of truth; avoid editing application files directly on the VPS.
+This app is served from `/opt/tf_reports` by the systemd service `tf-reports`. Make changes in the GitHub repository, push them, then update the VPS checkout and restart the service. Treat the repository as the source of truth; avoid editing application files directly on the VPS.
 
 ## 1. Sync your local clone before editing
 
@@ -24,53 +24,27 @@ git commit -m "Describe the change"
 git push
 ```
 
-Push to the branch that the VPS checkout tracks. If you are unsure which branch that is, check the VPS first using the commands in the next section.
+Push to the branch that the VPS checkout tracks.
 
-## 3. Update the VPS checkout
+## 3. Deploy on the VPS
 
-Connect to the VPS over SSH:
+Log in:
 
 ```bash
 ssh root@v2202610432350534119
 ```
 
-Then inspect the checkout before pulling:
+After the change has been pushed, run this single command in the SSH session to pull it, check the server syntax, restart the service, and show its status:
 
 ```bash
-cd /opt/tf_reports
-git status --short --branch
-git remote -v
-git branch -vv
+cd /opt/tf_reports && git pull --ff-only && node --check server.js && systemctl restart tf-reports && systemctl status tf-reports --no-pager -l
 ```
 
-Confirm the branch and upstream are the ones you pushed to. If `git status` shows local modifications or untracked files, stop and inspect them before proceeding; do not discard them blindly.
+Each step runs only if the previous step succeeds. If the command stops, inspect the reported error before trying again. In particular, if `git pull` refuses because there are local modifications, inspect them first rather than discarding them.
 
-Pull the latest commit with fast-forward-only behavior:
-
-```bash
-git pull --ff-only
-```
-
-If this reports that the branch has no upstream, use the correct remote and branch explicitly, for example `git pull --ff-only origin <branch>`.
-
-## 4. Check and restart the app
-
-Check the JavaScript syntax, then restart the app so Node loads the updated files:
+To inspect recent service logs if needed:
 
 ```bash
-node --check /opt/tf_reports/server.js
-systemctl restart tf-reports
-systemctl status tf-reports --no-pager -l
-```
-
-If the syntax check fails, do not restart; fix the error in the repository, push the correction, and pull again.
-
-## 5. Verify the deployment
-
-Check the service status and recent logs:
-
-```bash
-systemctl status tf-reports --no-pager -l
 journalctl -u tf-reports -n 50 --no-pager
 ```
 
@@ -79,8 +53,5 @@ journalctl -u tf-reports -n 50 --no-pager
 1. In your local clone, check the branch and working tree, then pull with `git pull --ff-only`.
 2. Edit and test locally.
 3. Commit and push to the VPS-tracked branch.
-4. Connect with `ssh root@v2202610432350534119`.
-5. Confirm `/opt/tf_reports` has no unexpected local changes.
-6. Run `git pull --ff-only` on the VPS.
-7. Run `node --check /opt/tf_reports/server.js`.
-8. Restart `tf-reports` and check its status/logs.
+4. Log in with `ssh root@v2202610432350534119`.
+5. Run the combined VPS deployment command above.
